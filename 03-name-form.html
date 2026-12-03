@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 3 - Name Form</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 640px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    input {
+      padding: 0.45rem 0.65rem;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #374151;
+    }
+    #greeting {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-weight: 600;
+      background: #fef3c7;
+    }
+    #greeting:empty {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="index.html">&larr; Back to Home</a>
+  <h1>Name Form</h1>
+
+  <form id="nameForm">
+    <label for="firstName">First name:</label>
+    <input id="firstName" type="text" required />
+
+    <label for="lastName">Last name:</label>
+    <input id="lastName" type="text" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="greeting"></p>
+
+  <script>
+    const nameForm = document.getElementById("nameForm");
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const greetingParagraph = document.getElementById("greeting");
+
+    function showGreeting(event) {
+      event.preventDefault();
+      const firstName = firstNameInput.value.trim();
+      const lastName = lastNameInput.value.trim();
+
+      if (!firstName || !lastName) {
+        greetingParagraph.textContent = "Please enter both first and last name.";
+        return;
+      }
+
+      greetingParagraph.textContent = "Hello, " + firstName + " " + lastName;
+    }
+
+    nameForm.addEventListener("submit", showGreeting);
+  </script>
+</body>
+</html>

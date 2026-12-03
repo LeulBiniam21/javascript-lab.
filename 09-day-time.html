@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 9 - Day and Time</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .clock-box {
+      margin-top: 1rem;
+      padding: 1.25rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      line-height: 1.8;
+    }
+    .clock-box p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="index.html">&larr; Back to Home</a>
+  <h1>Day and Time</h1>
+
+  <div class="clock-box">
+    <p id="dayLine"></p>
+    <p id="timeLine"></p>
+  </div>
+
+  <script>
+    const days = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ];
+
+    const dayLine = document.getElementById("dayLine");
+    const timeLine = document.getElementById("timeLine");
+
+    function padTwo(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      const dayName = days[now.getDay()];
+
+      let hours = now.getHours();
+      const period = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12;
+      if (hours === 0) {
+        hours = 12;
+      }
+
+      const minutes = padTwo(now.getMinutes());
+      const seconds = padTwo(now.getSeconds());
+
+      dayLine.textContent = "Today is: " + dayName + ".";
+      timeLine.textContent = "Current time is: " + hours + " " + period + " : " + minutes + " : " + seconds;
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+  </script>
+</body>
+</html>

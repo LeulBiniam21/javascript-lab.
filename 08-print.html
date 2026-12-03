@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 8 - Print the Page</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      color: #1f2937;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .card {
+      padding: 1.25rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    button {
+      padding: 0.55rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #374151;
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="index.html">&larr; Back to Home</a>
+  <h1>Print the Page</h1>
+
+  <div class="card">
+    <p>This is sample content on the page ready to be printed using JavaScript's <code>window.print()</code> method.</p>
+  </div>
+
+  <button id="printBtn" type="button">Print this page</button>
+
+  <script>
+    const printBtn = document.getElementById("printBtn");
+
+    function printCurrentPage() {
+      window.print();
+    }
+
+    printBtn.addEventListener("click", printCurrentPage);
+  </script>
+</body>
+</html>
